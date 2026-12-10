@@ -24,7 +24,7 @@ import urllib.request
 from websocket import create_connection
 
 HOST = os.environ["PORTAL_HOST"].strip()
-WS_PORT = os.environ.get("WS_PORT", "9011")
+WS_PORT = os.environ.get("WS_PORT", "9012")
 API_PORT = os.environ.get("API_PORT", "9013")
 USER = os.environ["PORTAL_USER"]
 PASSWORD = os.environ["PORTAL_PASSWORD"]
