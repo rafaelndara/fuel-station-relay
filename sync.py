@@ -26,8 +26,8 @@ from websocket import create_connection
 HOST = os.environ["PORTAL_HOST"].strip()
 WS_PORT = os.environ.get("WS_PORT", "9012")
 API_PORT = os.environ.get("API_PORT", "9013")
-USER = os.environ["PORTAL_USER"]
-PASSWORD = os.environ["PORTAL_PASSWORD"]
+USER = os.environ["PORTAL_USER"].strip()
+PASSWORD = os.environ["PORTAL_PASSWORD"].strip()
 CID = os.environ["PORTAL_CID"].strip()
 WEBAPP_URL = os.environ["SHEET_WEBAPP_URL"].strip()
 TOKEN = os.environ["SHEET_TOKEN"].strip()
@@ -47,7 +47,7 @@ def login():
                 origin=f"http://{HOST}:{API_PORT}",
             )
             msg = {"fun": "login", "data": {"user": USER, "password": PASSWORD}, "userid": "", "key": ""}
-            ws.send(json.dumps(msg, separators=COMPACT))
+            ws.send(json.dumps({"fun": "ping", "data": {}, "userid": "", "key": ""}, separators=COMPACT)); time.sleep(1.5); ws.send(json.dumps(msg, separators=COMPACT))
             deadline = time.time() + 20
             while time.time() < deadline:
                 raw = ws.recv()
