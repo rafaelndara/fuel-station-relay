@@ -1,0 +1,15 @@
+name: Port check
+on: workflow_dispatch
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: |
+          H=singapore.lead-fun.cn
+          getent hosts $H || true
+          for p in 9011 9013 9010 80 443; do
+            if timeout 15 bash -c "</dev/tcp/$H/$p" 2>/dev/null; then echo "PORT $p OPEN"; else echo "PORT $p BLOCKED"; fi
+          done
+          curl -s -m 20 -o /dev/null -w "API 9013 http=%{http_code} time=%{time_total}\n" "http://$H:9013/md/index.html" || echo "API 9013 curl failed"
+          curl -s -m 20 -I "http://$H:9011/" | head -3 || echo "9011 curl failed"
