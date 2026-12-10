@@ -38,7 +38,7 @@ jobs:
           PORTAL_PASSWORD: ${{ secrets.PORTAL_PASSWORD }}
           PORTAL_CID: ${{ secrets.PORTAL_CID }}
           SHEET_WEBAPP_URL: ${{ secrets.SHEET_WEBAPP_URL }}
-          SHEET_TOKEN: ${{ secrets.SHEET_TOKEN }}
+          SHEET_TOKEN: ${{ secrets.FS_RELAY_TOKEN }}
           DAYS_BACK: ${{ github.event.inputs.days_back || '2' }}
 
       # GitHub pauses schedules after 60 days without repo activity; one commit a month prevents that
